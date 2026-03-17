@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CookBook — Recipes</title>
+    <link rel="stylesheet" href="recipe.css">
+    <link rel="icon" type="image/x-icon" href="cooking.png">
+    <meta name="description" content="Simple, responsive recipe site with search and filters">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="branding">
+                <h1>CookBook</h1>
+                <p class="tag">Simple recipes. Real flavors.</p>
+            </div>
+            <nav class="main-nav" aria-label="Primary">
+                <a href="#" class="active">Home</a>
+                <a href="#recipes">Recipes</a>
+                <a href="about.html">About</a>
+                <a id="login-link" href="login.php">Login</a>
+                <a id="logout-link" href="#" style="display:none">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="controls">
+            <input id="search" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes">
+            <select id="category" aria-label="Filter by category">
+                <option value="all">All</option>
+                <option value="breakfast">Breakfast</option>
+                <option value="lunch">Lunch</option>
+                <option value="dinner">Dinner</option>
+                <option value="dessert">Dessert</option>
+            </select>
+        </section>
+
+        <section id="recipes" class="recipe-grid" aria-live="polite"></section>
+    </main>
+
+    <div id="modal" class="modal" aria-hidden="true">
+        <div class="modal-panel">
+            <button id="close-modal" class="close">×</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
