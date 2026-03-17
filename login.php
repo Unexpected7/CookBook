@@ -150,7 +150,7 @@ if ($mysqli->connect_error) {
     form.addEventListener('submit', (e) => {
         e.preventDefault();
         const formData = new FormData(form);
-        fetch('login.php', { method: 'POST', body: formData })
+        fetch('login.php', { method: 'POST', body: formData, credentials: 'same-origin' })
             .then(res => res.json())
             .then(data => {
                 if (data.status === 'success') {
